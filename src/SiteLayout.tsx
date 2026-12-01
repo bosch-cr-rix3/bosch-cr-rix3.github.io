@@ -147,6 +147,15 @@ function SiteLayout() {
                 </Button>
                 <Button
                   component={Link}
+                  hash="technology"
+                  sx={navButtonSx}
+                  to="/"
+                  variant="outlined"
+                >
+                  Technology
+                </Button>
+                <Button
+                  component={Link}
                   hash="awards"
                   sx={navButtonSx}
                   to="/"

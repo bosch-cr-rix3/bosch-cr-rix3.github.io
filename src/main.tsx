@@ -9,6 +9,7 @@ import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider } from "@mui/material/styles";
 import App from "./App";
 import PublicationsPage from "./PublicationsPage";
+import TechnologyPage from "./TechnologyPage";
 import SiteLayout from "./SiteLayout";
 import theme from "./theme";
 
@@ -28,7 +29,17 @@ const publicationsRoute = createRoute({
   component: PublicationsPage,
 });
 
-const routeTree = rootRoute.addChildren([indexRoute, publicationsRoute]);
+const technologyRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/technology",
+  component: TechnologyPage,
+});
+
+const routeTree = rootRoute.addChildren([
+  indexRoute,
+  publicationsRoute,
+  technologyRoute,
+]);
 const router = createRouter({ routeTree });
 
 declare module "@tanstack/react-router" {

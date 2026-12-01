@@ -1,0 +1,13 @@
+[
+    {
+        "title": "Open Reality View",
+        "category": [
+            "Perception & Mapping",
+            "Planning & Control"
+        ],
+        "description": "Feed-forward generative 3D driving visualization from surround cameras. The project combines multi-camera perception and a shared 4D scene representation to generate views from virtual cameras.",
+        "organization": "Bosch Corporate Research",
+        "url": "https://openrealityview.github.io/open-reality-view/",
+        "img": "/images/technology/open-reality-view.svg"
+    }
+]

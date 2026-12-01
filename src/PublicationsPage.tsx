@@ -34,6 +34,7 @@ function PublicationsPage() {
         </Box>
         <Button
           component={Link}
+          hash="publications"
           startIcon={<ArrowLeftIcon />}
           to="/"
           variant="text"

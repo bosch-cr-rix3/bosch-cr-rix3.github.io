@@ -11,6 +11,7 @@ import ArrowRightIcon from "mdi-material-ui/ArrowRight";
 import { siteData } from "./data";
 import Affiliations from "./Affiliations";
 import PublicationGrid from "./PublicationGrid";
+import TechnologyProject from "./TechnologyProject";
 
 function App() {
   return (
@@ -129,6 +130,34 @@ function App() {
             size="large"
           >
             View all publications
+          </Button>
+        </Box>
+      </Stack>
+
+      <Stack
+        component="section"
+        id="technology"
+        spacing={3}
+        sx={{ pt: { xs: 8, md: 14 }, scrollMarginTop: "var(--topbar-height, 65px)" }}
+      >
+        <Typography
+          component="h2"
+          sx={{ fontSize: { xs: "1.5rem", md: "1.8rem" } }}
+          variant="h2"
+        >
+          Technology
+        </Typography>
+        <TechnologyProject />
+        <Box sx={{ display: "flex", justifyContent: "center", pt: 1 }}>
+          <Button
+            component={Link}
+            endIcon={<ArrowRightIcon />}
+            to="/technology"
+            variant="contained"
+            disableElevation
+            size="large"
+          >
+            View all technology
           </Button>
         </Box>
       </Stack>
