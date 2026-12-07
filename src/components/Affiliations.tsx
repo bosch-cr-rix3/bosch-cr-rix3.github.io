@@ -1,5 +1,5 @@
 import { Box, Card, CardContent, Stack, Typography } from "@mui/material";
-import { siteData } from "./data";
+import { siteData } from "../data";
 
 function Affiliations() {
   return (

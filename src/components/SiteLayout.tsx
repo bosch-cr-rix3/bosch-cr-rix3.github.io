@@ -8,7 +8,7 @@ import {
   Typography,
 } from "@mui/material";
 import { Link, Outlet } from "@tanstack/react-router";
-import { siteData } from "./data";
+import { siteData } from "../data";
 
 function SiteLayout() {
   const headerRef = useRef<HTMLElement | null>(null);

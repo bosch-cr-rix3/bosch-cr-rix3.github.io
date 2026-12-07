@@ -1,14 +1,18 @@
 import { Box, Button, Stack, Typography } from "@mui/material";
-import { Link } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import ArrowLeftIcon from "mdi-material-ui/ArrowLeft";
-import { siteData } from "./data";
-import PublicationGrid from "./PublicationGrid";
 import { useEffect } from "react";
+import PublicationGrid from "../components/PublicationGrid";
+import { siteData } from "../data";
+
+export const Route = createFileRoute("/publications")({
+  component: PublicationsPage,
+});
 
 function PublicationsPage() {
-  useEffect(()=>{
-    console.log(siteData.publications.length)
-  },[siteData])
+  useEffect(() => {
+    console.log(siteData.publications.length);
+  }, [siteData]);
 
   return (
     <Stack component="section" spacing={3} sx={{ mt: { xs: 5, md: 8 } }}>
@@ -46,5 +50,3 @@ function PublicationsPage() {
     </Stack>
   );
 }
-
-export default PublicationsPage;

@@ -5,14 +5,17 @@ import {
   CardActions,
   CardContent,
   CardMedia,
-  Chip,
   Stack,
   Tab,
   Tabs,
   Typography,
 } from "@mui/material";
+import { createLink } from "@tanstack/react-router";
 import { useState } from "react";
-import technologyItems from "./technology.json";
+import technologyItems from "../technology.json";
+import CategoryTags from "./CategoryTags";
+
+const TechnologyLink = createLink(Button);
 
 interface TechnologyProjectProps {
   filterable?: boolean;
@@ -62,9 +65,7 @@ function TechnologyProject({ filterable = false }: TechnologyProjectProps) {
           }}
         >
           <CardMedia
-            aria-label={`${technology.title} image placeholder`}
             component="div"
-            role="img"
             sx={{
               minHeight: { xs: 190, md: "100%" },
               display: "grid",
@@ -73,7 +74,19 @@ function TechnologyProject({ filterable = false }: TechnologyProjectProps) {
               color: "text.secondary",
             }}
           >
-            <img src={technology.img} alt={`${technology.title} image`} style={{ maxWidth: "100%", maxHeight: "100%" }} />
+            {technology.img.endsWith(".mp4") ? (
+              <video
+                aria-label={`${technology.title} video`}
+                autoPlay
+                loop
+                muted
+                playsInline
+                src={technology.img}
+                style={{ maxWidth: "100%", maxHeight: "100%" }}
+              />
+            ) : (
+              <img src={technology.img} alt={`${technology.title} image`} style={{ maxWidth: "100%", maxHeight: "100%" }} />
+            )}
           </CardMedia>
           <Box sx={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
             <CardContent
@@ -85,31 +98,31 @@ function TechnologyProject({ filterable = false }: TechnologyProjectProps) {
                 p: { xs: 2.5, md: 3 },
               }}
             >
-              <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
-                {technology.category.map((category) => (
-                  <Chip key={category} label={category} size="small" variant="outlined" />
-                ))}
-              </Box>
               <Typography component="h2" sx={{ fontSize: "1.5rem" }} variant="h2">
                 {technology.title}
               </Typography>
               <Typography color="text.secondary" sx={{ lineHeight: 1.65 }}>
                 {technology.description}
               </Typography>
-              <Typography color="text.secondary" variant="body2">
-                {technology.organization}
-              </Typography>
+              <CategoryTags categories={technology.category} />
             </CardContent>
             <CardActions sx={{ px: { xs: 2.5, md: 3 }, pb: { xs: 2.5, md: 3 } }}>
-              <Button
-                component="a"
-                href={technology.url}
-                rel="noopener noreferrer"
-                target="_blank"
-                variant="outlined"
-              >
-                Page
-              </Button>
+              {technology.url && (
+                <Button
+                  component="a"
+                  href={technology.url}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  variant="outlined"
+                >
+                  Home page
+                </Button>
+              )}
+              {technology.pdf && technology.slug && (
+                <TechnologyLink to="/technology/$slug" params={{ slug: technology.slug }} variant="outlined">
+                  Content
+                </TechnologyLink>
+              )}
             </CardActions>
           </Box>
         </Card>

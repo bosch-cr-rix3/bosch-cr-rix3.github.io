@@ -8,7 +8,7 @@ import {
 } from "@mui/material";
 import { Link } from "@tanstack/react-router";
 import ArrowRightIcon from "mdi-material-ui/ArrowRight";
-import { siteData } from "./data";
+import { siteData } from "../data";
 import Affiliations from "./Affiliations";
 import PublicationGrid from "./PublicationGrid";
 import TechnologyProject from "./TechnologyProject";

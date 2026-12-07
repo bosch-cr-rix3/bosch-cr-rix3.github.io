@@ -14,7 +14,8 @@ import {
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import ImageOutlineIcon from "mdi-material-ui/ImageOutline";
-import type { Publication } from "./data";
+import type { Publication } from "../data";
+import CategoryTags from "./CategoryTags";
 
 const MotionGrid = motion.create(Grid);
 
@@ -159,16 +160,7 @@ function PublicationGrid({ publications, filterable = false }: PublicationGridPr
                 >
                   {publication.abstractSummary}
                 </Typography>
-                <Stack direction="row" sx={{ flexWrap: "wrap", gap: 0.75 }}>
-                  {publication.categories.map((category) => (
-                    <Chip
-                      key={category}
-                      label={category}
-                      size="small"
-                      sx={{ bgcolor: "#fae9df", color: "#86370f" }}
-                    />
-                  ))}
-                </Stack>
+                <CategoryTags categories={publication.categories} />
               </CardContent>
               <CardActions sx={{ flexWrap: "wrap", gap: 0.5, px: 2.5, pb: 2.5 }}>
                 {publication.links.map((link) => (

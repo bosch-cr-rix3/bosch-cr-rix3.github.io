@@ -6,8 +6,18 @@
             "Planning & Control"
         ],
         "description": "Feed-forward generative 3D driving visualization from surround cameras. The project combines multi-camera perception and a shared 4D scene representation to generate views from virtual cameras.",
-        "organization": "Bosch Corporate Research",
         "url": "https://openrealityview.github.io/open-reality-view/",
-        "img": "/images/technology/open-reality-view.svg"
+        "img": "/images/technology/open-reality-view.mp4"
+    },
+    {
+        "title": "From Representation Pretraining to Latent Simulation: V-JEPA and a Planner-Decoupled World Action Model for Driving",
+        "category": [
+            "Perception & Mapping",
+            "Planning & Control"
+        ],
+        "description": "Latent prediction models scene dynamics in a compact latent space rather than raw pixels, avoiding wasted capacity on visual details to act as both a pretraining signal and an action-conditioned simulator. We apply this to a production driving stack by pretraining HENet (a production image encoder) with V-JEPA and introducing DUET (a trajectory simulator) to forecast scene evolution. Evaluated on extensive driving data, V-JEPA pretraining significantly improves planning performance, while adding DUET latent simulation yields even greater gains. This proves that latent prediction is highly effective both for encoder pretraining and as an inference-time planner simulator.",
+        "slug": "wam-report",
+        "pdf": "/posts/WAM_report_on_HENet_public.pdf",
+        "img": "/images/technology/from-presentation-pretraining-to-latent-sim.png"
     }
 ]
