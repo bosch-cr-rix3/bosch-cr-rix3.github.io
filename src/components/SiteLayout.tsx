@@ -3,16 +3,21 @@ import {
   Box,
   Button,
   Container,
+  IconButton,
+  Menu,
+  MenuItem,
   Stack,
   Toolbar,
   Typography,
 } from "@mui/material";
 import { Link, Outlet } from "@tanstack/react-router";
+import MenuIcon from "mdi-material-ui/Menu";
 import { siteData } from "../data";
 
 function SiteLayout() {
   const headerRef = useRef<HTMLElement | null>(null);
   const [isOverVideo, setIsOverVideo] = useState(false);
+  const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
     const header = headerRef.current;
@@ -113,7 +118,7 @@ function SiteLayout() {
                 justifyContent: "space-between",
                 gap: 2,
                 py: 1.5,
-                flexWrap: { xs: "wrap", sm: "nowrap" },
+                flexWrap: "nowrap",
               }}
             >
               <Button
@@ -133,7 +138,7 @@ function SiteLayout() {
               <Stack
                 component="nav"
                 direction="row"
-                sx={{ flexWrap: "wrap", gap: 1 }}
+                sx={{ display: { xs: "none", md: "flex" }, flexWrap: "wrap", gap: 1 }}
                 aria-label="Primary navigation"
               >
                 <Button
@@ -173,6 +178,44 @@ function SiteLayout() {
                   Affiliations
                 </Button>
               </Stack>
+              <IconButton
+                aria-label="Open navigation menu"
+                aria-controls={menuAnchor ? "mobile-navigation-menu" : undefined}
+                aria-expanded={menuAnchor ? "true" : undefined}
+                aria-haspopup="true"
+                onClick={(event) => setMenuAnchor(event.currentTarget)}
+                sx={{
+                  display: { xs: "inline-flex", md: "none" },
+                  color: isOverVideo ? "common.white" : "text.primary",
+                }}
+              >
+                <MenuIcon />
+              </IconButton>
+              <Menu
+                anchorEl={menuAnchor}
+                id="mobile-navigation-menu"
+                onClose={() => setMenuAnchor(null)}
+                open={Boolean(menuAnchor)}
+                anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+                transformOrigin={{ vertical: "top", horizontal: "right" }}
+              >
+                {[
+                  ["Publications", "publications"],
+                  ["Technology", "technology"],
+                  ["Awards", "awards"],
+                  ["Affiliations", "affiliations"],
+                ].map(([label, hash]) => (
+                  <MenuItem
+                    component={Link}
+                    hash={hash}
+                    key={hash}
+                    onClick={() => setMenuAnchor(null)}
+                    to="/"
+                  >
+                    {label}
+                  </MenuItem>
+                ))}
+              </Menu>
             </Toolbar>
           </Container>
         </Box>

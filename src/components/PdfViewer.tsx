@@ -1,4 +1,4 @@
-import { Box, Button, IconButton, Stack, Typography } from "@mui/material";
+import { Box, IconButton, Stack, Tooltip, Typography } from "@mui/material";
 import ChevronLeftIcon from "mdi-material-ui/ChevronLeft";
 import ChevronRightIcon from "mdi-material-ui/ChevronRight";
 import DownloadIcon from "mdi-material-ui/Download";
@@ -78,23 +78,24 @@ function PdfViewerContent({ url }: PdfViewerProps) {
         >
           <ChevronRightIcon />
         </IconButton>
-        <Button
-          component="a"
-          href={url}
-          download
-          aria-label="Download PDF"
-          title="Download PDF"
-          color="primary"
-          sx={{
-            ml: "auto",
-            border: 1,
-            borderColor: "primary.main",
-            borderRadius: 1,
-          }}
-          startIcon={<DownloadIcon />}
-        >
-          Download PDF
-        </Button>
+        <Tooltip title="Download PDF">
+          <IconButton
+            component="a"
+            href={url}
+            download
+            aria-label="Download PDF"
+            color="primary"
+            size="small"
+            sx={{
+              ml: "auto",
+              border: 1,
+              borderColor: "primary.main",
+              borderRadius: 1,
+            }}
+          >
+            <DownloadIcon />
+          </IconButton>
+        </Tooltip>
       </Stack>
       <Box ref={setContainer} sx={{ width: "100%" }}>
         <Document
