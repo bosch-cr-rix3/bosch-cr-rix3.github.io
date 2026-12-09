@@ -15,9 +15,9 @@
             "Perception & Mapping",
             "Planning & Control"
         ],
-        "description": "Latent prediction models scene dynamics in a compact latent space rather than raw pixels, avoiding wasted capacity on visual details to act as both a pretraining signal and an action-conditioned simulator. We apply this to a production driving stack by pretraining HENet (a production image encoder) with V-JEPA and introducing DUET (a trajectory simulator) to forecast scene evolution. Evaluated on extensive driving data, V-JEPA pretraining significantly improves planning performance, while adding DUET latent simulation yields even greater gains. This proves that latent prediction is highly effective both for encoder pretraining and as an inference-time planner simulator.",
+        "description": "By modeling scene dynamics in a compact latent space rather than raw pixels, latent prediction avoids wasting capacity on visual details to act as both a pretraining signal and an action-conditioned simulator. We deploy this by pretraining a production image encoder (HENet) with V-JEPA and integrating a trajectory simulator (DUET) for scene forecasting. Extensive evaluation shows V-JEPA pretraining significantly improves planning, with DUET simulation compounding these gains—proving latent prediction's dual efficacy for encoder pretraining and inference-time planning.",
         "slug": "wam-report",
         "pdf": "/posts/from-representation-pretraining-to-latent-sim.pdf",
-        "img": "/images/technology/from-representation-pretraining-to-latent-sim.png"
+        "img": "/images/technology/from-representation-pretraining-to-latent-sim.mp4"
     }
 ]

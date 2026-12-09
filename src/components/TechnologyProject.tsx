@@ -55,7 +55,7 @@ function TechnologyProject({ filterable = false }: TechnologyProjectProps) {
           variant="outlined"
           sx={{
             display: "grid",
-            gridTemplateColumns: { xs: "1fr", md: "minmax(240px, 0.8fr) 1.2fr" },
+            gridTemplateColumns: { xs: "1fr", md: "minmax(240px, 0.9fr) 1.1fr" },
             overflow: "hidden",
             transition: "border-color 160ms ease, box-shadow 160ms ease",
             "&:hover": {
@@ -82,7 +82,7 @@ function TechnologyProject({ filterable = false }: TechnologyProjectProps) {
                 muted
                 playsInline
                 src={technology.img}
-                style={{ maxWidth: "100%", maxHeight: "100%" }}
+                style={{ width: "100%", height: "100%", objectFit: "cover" }}
               />
             ) : (
               <img src={technology.img} alt={`${technology.title} image`} style={{ maxWidth: "100%", maxHeight: "100%" }} />
